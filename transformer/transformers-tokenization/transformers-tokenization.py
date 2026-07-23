@@ -23,21 +23,20 @@ class SimpleTokenizer:
         Add special tokens first, then unique words.
         """
         # YOUR CODE HERE
-        special_tokens=[self.pad_token,self.unk_token,self.bos_token,self.eos_token]
-
-        for token in special_tokens:
-            self.word_to_id[token]= self.vocab_size
-            self.id_to_word[self.vocab_size]= token
-            self.vocab_size += 1
-
-        for text in texts:
-            textList = text.strip().split()
-            for token in textList:
-                if token not in self.word_to_id:
-                    self.word_to_id[token]= self.vocab_size
-                    self.id_to_word[self.vocab_size]= token
-                    self.vocab_size += 1
+        self.word_to_id[self.pad_token] = 0
+        self.word_to_id[self.unk_token] = 1
+        self.word_to_id[self.bos_token] = 2
+        self.word_to_id[self.eos_token] = 3
+        tokens = []
         
+        lowered_texts = [text.lower() for text in texts]
+        for text in  lowered_texts:
+            tokens.extend(text.split())
+        unique_token = sorted(set(tokens))
+
+        self.word_to_id =self.word_to_id | { token:idx for idx,token in enumerate(unique_token,start=4)}
+        self.id_to_word = { v: k for k, v in self.word_to_id.items()}
+        self.vocab_size = len(self.word_to_id)
     
     def encode(self, text: str) -> List[int]:
         """
@@ -45,12 +44,25 @@ class SimpleTokenizer:
         Use UNK for unknown words.
         """
         # YOUR CODE HERE
-        tokens = text.strip().split()
-        return [self.word_to_id.get(token, self.word_to_id[self.unk_token]) for token in tokens]
+        result = []
+
+        for token in text.split():
+            value = self.word_to_id.get(token.lower(),self.word_to_id[self.unk_token])
+            result.append(value)
+        
+        return result
+        
     
     def decode(self, ids: List[int]) -> str:
         """
         Convert list of token IDs back to text.
         """
         # YOUR CODE HERE
-        return " ".join([self.id_to_word.get(idx, self.unk_token) for idx in ids])
+        result = []
+
+        for id in ids:
+            value = self.id_to_word.get(id,self.unk_token)
+            result.append(value)
+        
+        return " ".join(result)
+        
