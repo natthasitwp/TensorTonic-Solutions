@@ -37,6 +37,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | [Split Documents into Retrieval Chunks](https://www.tensortonic.com/projects/rag-agent/rag-load-documents?utm_source=github&utm_medium=community&utm_campaign=solutions) |  |
 | [Evaluate Whether Retrieval Found the Expected Evidence](https://www.tensortonic.com/projects/rag-agent/rag-recall-at-k?utm_source=github&utm_medium=community&utm_campaign=solutions) |  |
 | [Retrieve the Most Relevant Chunks](https://www.tensortonic.com/projects/rag-agent/rag-retrieve-top-k?utm_source=github&utm_medium=community&utm_campaign=solutions) |  |
+| [Dispatch a Tool Call](https://www.tensortonic.com/projects/react-agent/react-dispatch-tool?utm_source=github&utm_medium=community&utm_campaign=solutions) |  |
 | [Parse a ReAct Step](https://www.tensortonic.com/projects/react-agent/react-parse-step?utm_source=github&utm_medium=community&utm_campaign=solutions) |  |
 | [Bottleneck Block](https://www.tensortonic.com/research/resnet/resnet-bottleneck?utm_source=github&utm_medium=community&utm_campaign=solutions) | Build a ResNet bottleneck block using 1x1 channel reduction, 3x3 convolution, and 1x1 channel expansion. |
 | [Convolutional Block](https://www.tensortonic.com/research/resnet/resnet-conv-block?utm_source=github&utm_medium=community&utm_campaign=solutions) | Implement a ResNet convolutional block with a projected shortcut that matches changed spatial and channel dimensions. |
